@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mr TECH — Webcode Tutorial</title>
+
+<!-- EmailJS SDK -->
+<script src="https://cdn.emailjs.com/dist/email.min.js"></script>
+<script>
+  (function(){
+    emailjs.init("2aG5YTJP2LX-0Kz3m"); // Your public key
+  })();
+</script>
+
+<style>
+/* ========== BASIC RESET ========== */
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial, sans-serif;}
+
+/* ========== GLOBAL DESIGN ========== */
+body{background:#f4f4f4;color:#222;line-height:1.6;}
+
+  header {
+      background: white;
+      padding: 20px;
+      color: black;
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+  
+  nav a {
+      color: blue;
+      text-decoration: none;
+      margin: 4px 6px;
+      font-size: 16px;
+    }
+    nav a:hover {
+      color: black;
+    }
+  
+/* ========== HERO SECTION ========== */
+.hero{
+  background: linear-gradient(to bottom right, #0040ff, #001a66);
+  color:white;
+  text-align:center;
+  padding:60px 20px;
+}
+
+/* Circle profile image */
+.circle{
+  width:120px;
+  height:120px;
+  margin:0 auto;
+  border-radius:50%;
+  overflow:hidden;
+  border:6px solid white;
+  box-shadow:0 4px 12px rgba(0,0,0,0.4);
+}
+
+.circle img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transform:scale(2);
+  object-position:center 20px;
+}
+
+.hero h1{margin-top:15px;font-size:32px;font-weight:700;}
+.hero h3{margin-top:5px;font-size:18px;font-weight:300;opacity:0.9;}
+
+/* ========== SECTIONS ========== */
+section{padding:40px 20px;max-width:900px;margin:auto;}
+.section-title{font-size:24px;font-weight:bold;margin-bottom:10px;}
+
+/* ========== LESSON CARDS ========== */
+.lesson{
+  background:white;
+  padding: 20px 28px;
+  margin-bottom:15px;
+  border-radius:8px;
+  box-shadow:0 2px 6px rgba(0,0,0,0.15);
+}
+
+/* ========== CODE DISPLAY BOX (SCROLLABLE) ========== */
+.code-box{
+  background:#1e1e1e;
+  color:#00ffea;
+  padding: 20px;
+  border-radius:8px;
+  overflow-x:auto;
+  max-height:500px;
+  overflow-y:scroll;
+  font-size:14px;
+  line-height:1.4;
+  white-space:pre-wrap;
+  box-shadow:0 2px 10px rgba(0,0,0,0.25);
+}
+
+ 
+br2 {
+  font-size: 12px
+}
+
+/* ========== ASK QUESTION FORM ========== */
+form{
+  background:white;
+  padding:20px;
+  border-radius:8px;
+  box-shadow:0 2px 6px rgba(0,0,0,0.15);
+}
+
+form input, form textarea{
+  width:100%;
+  padding:10px;
+  margin:10px 0;
+  border-radius:5px;
+  border:1px solid #ccc;
+}
+
+button{
+  padding: 6px 4px;
+  background:#0040ff;
+  border:none;
+  color:white;
+  font-size:16px;
+  border-radius:5px;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#0032cc;
+}
+  
+  button2{
+  padding:12px 20px;
+  background:#0040ff;
+  border:none;
+  color:white;
+  font-size:16px;
+  border-radius:5px;
+  cursor:pointer;
+  border: black;
+  flex-direction: column;   
+}
+
+button2:hover{
+  background:#0032cc;
+}
+  
+    button3{
+  background: <img src="https://i.supaimg.com/6790297f-d5b8-422b-be51-f7d552490dec.jpg" alt="Read lesson" width="28" height="28">
+;
+  border:none;
+  color:white;
+  font-size:16px;
+  border-radius:5px;
+  cursor:pointer;
+}
+
+button3:hover{
+  background:;
+}
+
+/* ========== VIEW COUNTER ========== */
+.counter{text-align:center;margin-top:20px;font-size:16px;font-weight:bold;}
+
+/* ========== SOCIAL LINKS ========== */
+.social-links{text-align:center;margin-top:30px;}
+.social-links a{margin:0 8px;display:inline-block;}
+.social-links img{width:35px;height:35px;}
+  
+  footer {
+      padding: 20px;
+      background: #111;
+      color: white;
+      text-align: center;
+      font-size: 14px;
+    }
+</style>
+</head>
+
+<body>
+  <header>
+  <nav style="display: flex; flex-direction: row;">
+    <a href="#home"><button>Home</button></a>
+    <a href="#about"><button>about</button></a>
+    <a href="#lesson"><button>lesson</button></a>
+    <a href="#code"><button>code</button></a>
+    <a href="#Question"><button>help</button></a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<div class="hero" id="home">
+  <div class="circle">
+    <img src="https://i.supaimg.com/fad02ad4-1c17-4060-aca1-eb04531ea2c1.jpg">
+  </div>
+  <h1>Mr TECH</h1>
+  <h3>Webcode Tutorial</h3>
+</div>
+
+<!-- ABOUT -->
+<section>
+  <div class="section-title" id="about">About Me</div>
+  <p>Welcome to <strong>Mr TECH Webcode Tutorial</strong>. I teach beginners how to understand HTML, CSS, and JavaScript using simple examples and practical projects.</p>
+</section>
+
+<!-- LESSONS -->
+<section>
+  <div class="section-title" id="lesson">Lessons</div>
+  <script>
+    function readText() {
+      const el = document.getElementById('lesson-content');
+      if (!el) return;
+      const text = el.innerText.trim();
+      if (!('speechSynthesis' in window)) {
+        alert('Speech synthesis not supported in this browser.');
+        return;
+      }
+      // Stop any existing speech and speak the lesson
+      speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.rate = 1;
+      speechSynthesis.speak(utter);
+    }
+  </script>
+<div class="lesson" id="lesson-content">
+    <h1>Lesson 1: Understanding HTML Structure</h1>
+    <h2>HTML Elements, Tags, and Files</h2>
+
+    <p class="meta">
+      An HTML element is a building block that defines structure and content on a webpage — headings, paragraphs,
+      images, links, etc. Elements are written with tags (keywords inside angle brackets).
+    </p>
+
+    <h3>Examples</h3>
+    <ul>
+      <li>
+        <code>&lt;h1&gt;</code> defines a heading element.
+        <div>Correct: <code>&lt;h1&gt;Your Title&lt;/h1&gt;</code></div>
+        <div>Incorrect: <code>&lt;h1&gt;Your Title&lt;/h2&gt;</code></div>
+      </li>
+      <li>
+        <code>&lt;p&gt;</code> defines a paragraph element.
+        <div>Correct: <code>&lt;p&gt;This is a paragraph.&lt;/p&gt;</code></div>
+        <div>Incorrect: <code>&lt;p&gt;This is a paragraph.&lt;/p1&gt;</code></div>
+      </li>
+      <li>
+        <code>&lt;img&gt;</code> defines an image element. It's a void element (self-closing in practice) and does not need a separate closing tag.
+        <div>Example: <code>&lt;img src="image.jpg" alt="Description"&gt;</code></div>
+      </li>
+    </ul>
+
+    <h3>How to Use Elements, Tags, and Files</h3>
+    <ol>
+      <li>
+        <strong>Elements:</strong> Use elements to organize structure and content (headings, paragraphs, images, lists).
+        Example: use <code>&lt;h1&gt;</code> for main headings, <code>&lt;p&gt;</code> for text blocks.
+      </li>
+      <li>
+        <strong>Tags:</strong> Most tags come in pairs — an opening tag and a closing tag.
+        Example structure:
+        <pre><code>&lt;div class="box"&gt;
+  &lt;h1&gt;Welcome&lt;/h1&gt;
+  &lt;p&gt;This is a portfolio section.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+      </li>
+      <li>
+        <strong>Files:</strong> External resources linked from HTML include stylesheets, scripts, and images:
+        <ul>
+          <li><code>&lt;link rel="stylesheet" href="style.css"&gt;</code> — link a CSS file.</li>
+          <li><code>&lt;script src="main.js"&gt;&lt;/script&gt;</code> — include a JavaScript file.</li>
+          <li><code>&lt;img src="photo.jpg" alt="Portfolio Image"&gt;</code> — show an image.</li>
+        </ul>
+      </li>
+    </ol>
+
+    <h3>Notes about the Portfolio Code Provided</h3>
+    <ul>
+      <li>The <code>&lt;style&gt;</code> tag contains internal CSS used to style the page.</li>
+      <li>The <code>&lt;img&gt;</code> tag displays external image files; always include an <code>alt</code> attribute for accessibility.</li>
+      <li>The <code>&lt;a&gt;</code> tag creates clickable links to external websites or apps (use <code>rel="noopener noreferrer"</code> when linking to other origins).</li>
+    </ul>
+
+
+
+    <button3 class="read-btn" aria-label="Read lesson aloud" title="Read lesson" onclick="readText()">
+      <img src="https://i.supaimg.com/6790297f-d5b8-422b-be51-f7d552490dec.jpg" alt="Read lesson" width="28" height="28">
+    </button3>
+  </article>
+</div>
+  <div class="lesson" id="lesson-content1">
+     <script>
+    function readText() {
+      const el = document.getElementById('lesson-content1');
+      if (!el) return;
+      const text = el.innerText.trim();
+      if (!('speechSynthesis' in window)) {
+        alert('Speech synthesis not supported in this browser.');
+        return;
+      }
+      // Stop any existing speech and speak the lesson
+      speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.rate = 1;
+      speechSynthesis.speak(utter);
+    }
+  </script>
+    <strong>Lesson 2: CSS Styling Basics</strong><br>Learn how to style your website using colors, fonts, and layouts.</br>
+   <button3 class="read-btn" aria-label="Read lesson aloud" title="Read lesson" onclick="readText()">
+      <img src="https://i.supaimg.com/6790297f-d5b8-422b-be51-f7d552490dec.jpg" alt="Read lesson" width="28" height="28">
+    </button3>
+  </div>
+  <div class="lesson" id="lesson-content2">
+    <script>
+    function readText() {
+      const el = document.getElementById('lesson-content2');
+      if (!el) return;
+      const text = el.innerText.trim();
+      if (!('speechSynthesis' in window)) {
+        alert('Speech synthesis not supported in this browser.');
+        return;
+      }
+      // Stop any existing speech and speak the lesson
+      speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.rate = 1;
+      speechSynthesis.speak(utter);
+    }
+  </script>
+    <strong>Lesson 3: JavaScript used in the portfolio</strong><br>The `&lt; a &gt;` tag is used to create a hyperlink in HTML. It stands for "anchor" and is used to link to another webpage, email address, or a specific location within the same webpage.</br>
+    <ul>
+<li> `&lt; a &gt;`: The opening tag</li>
+<li> `href`: The attribute that specifies the URL of the link</li>
+<li> `target`: The attribute that specifies where to open the link (e.g., `_blank` for a new tab)</li>
+<li> `&lt; /a &gt;`: The closing tag</li>
+    </ul>
+<br>Example:</br>
+<br>&lt; a href="https://www.example.com" target="_blank" &gt;Visit example.com&lt; /a &gt;</br>
+
+<br>In your code, the `&lt; a &gt;` tag is used to link to WhatsApp, Telegram, and email addresses:</br>
+<br2>&lt; a href="https://wa.me/+2349136573852" target="_blank" &gt; &lt; img src="https://cdn.simpleicons.org/whatsApp/FFFFFF" width="35" &gt; &lt; /a &gt; </br2>                                                              
+<br2>&lt; a href="https://t.me/lordtech101" target="_blank" &gt; &lt; img src="https://cdn.simpleicons.org/telegram/FFFFFF" width="35" &gt; &lt; /a &gt;</br2>
+<br2>&lt; a href="mailto:lordtech101@gmail.com" target="_blank" &gt; &lt; img src="https://cdn.simpleicons.org/gmail/FFFFFF" width="35" &gt; &lt; /a &gt;</br2>
+
+<br>When a user clicks on the link, it will open the specified URL in the browser or app (e.g., WhatsApp, Telegram, email client).
+</br>
+    <button3 class="read-btn" aria-label="Read lesson aloud" title="Read lesson" onclick="readText()">
+      <img src="https://i.supaimg.com/6790297f-d5b8-422b-be51-f7d552490dec.jpg" alt="Read lesson" width="28" height="28">
+    </button3>
+</div>
+    
+</section>
+
+<!-- CODE EXAMPLE -->
+<section>
+  <div class="section-title" id="code">Code Example</div>
+<div class="code-box">
+  <button class="copy-btn">Copy</button>
+  <pre id="code-text">
+&lt;!DOCTYPE html&gt;  &lt;!-- Declares this is an HTML5 document --&gt;
+&lt;html lang="en"&gt;  &lt;!-- Sets the page language to English --&gt;
+&lt;head&gt;  
+  &lt;meta charset="UTF-8"&gt;  &lt;!-- Character encoding for symbols and text --&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;  &lt;!-- Makes it responsive on phones --&gt;
+  &lt;title&gt;Portfolio&lt;/title&gt;  &lt;!-- Title shown on browser tab --&gt;
+
+  &lt;style&gt;  
+/* ================================
+   BODY STYLING
+   - Background image and layout
+================================ */
+body {  
+  background-image: url('https://i.supaimg.com/7930708c-e77f-4857-94f2-cf118d6703bb.jpg');  &lt;!-- Page background --&gt;
+  background-size: cover;  &lt;!-- Makes image fill the screen --&gt;
+  background-position: 75%;  &lt;!-- Moves the background slightly --&gt;
+  background-repeat: no-repeat;  &lt;!-- Prevents image from repeating --&gt;
+  padding: 10px;  &lt;!-- Space inside page edges --&gt;
+}  
+
+/* ================================
+   FIRST CARD DESIGN (BLUE GRADIENT)
+================================ */
+.card {  
+  height: auto;  
+  weight: auto;  
+  background: linear-gradient(to top, blue, darkblue);  &lt;!-- Gradient background --&gt;
+  color: white;  &lt;!-- Text color --&gt;
+  border: 9px;  
+  opacity: 9px;  
+  border-radius: 9px;  &lt;!-- Rounded edges --&gt;
+  align-items: center;  
+  padding: 10px;  &lt;!-- Inner space --&gt;
+  align-items: left;  
+  margin-top: 50px;  &lt;!-- Space above each card --&gt;
+}  
+
+/* ================================
+   SECOND CARD — CHANGING BACKGROUND IMAGE
+================================ */
+.card2 {  
+  height: auto;  
+  background: url('https://i.supaimg.com/718d23f6-b453-47c9-83ae-871a3c30925b.jpg') center/cover no-repeat;  &lt;!-- Image background --&gt;
+  animation: bgSlide2 6s infinite alternate;  &lt;!-- Image slides every 6s --&gt;
+  box-shadow: 0 0 5px 5px rgba(0,0,0,0.8);  &lt;!-- Shadow around the box --&gt;
+  color: white;  
+  border-radius: 9px;  
+  margin-top: 75px;  
+  padding: 10px;  
+  overflow: hidden;  &lt;!-- Hides anything outside the box --&gt;
+}  
+
+/* Animation for card2 image change */
+@keyframes bgSlide2 {  
+  0% { background-image: url('https://i.supaimg.com/718d23f6-b453-47c9-83ae-871a3c30925b.jpg'); }  
+  50% { background-image: url('https://i.supaimg.com/e8f6e375-0420-4a9b-9cd5-7019afc8ff1c.jpg'); }  
+  100% { background-image: url('https://i.supaimg.com/718d23f6-b453-47c9-83ae-871a3c30925b.jpg'); }  
+}  
+
+/* ================================
+   THIRD CARD — ANOTHER SLIDE ANIMATION
+================================ */
+.card3 {  
+  height: auto;  
+  background: url('https://i.supaimg.com/aa8cd0c7-7161-4dcb-bcfb-fbf9cfc57fc8.jpg') center/cover no-repeat;  
+  animation: bgSlide3 6s infinite alternate;  
+  box-shadow: 0 0 5px 5px rgba(0,0,0,0.8);  
+  color: white;  
+  border-radius: 9px;  
+  margin-top: 75px;  
+  padding: 10px;  
+  overflow: hidden;  
+}  
+
+/* Animation for card3 background */
+@keyframes bgSlide3 {  
+  0% { background-image: url('https://i.supaimg.com/aa8cd0c7-7161-4dcb-bcfb-fbf9cfc57fc8.jpg'); }  
+  50% { background-image: url('https://i.supaimg.com/2e2066ff-1253-4d8f-b0e2-8ee415e174b2.jpg'); }  
+  100% { background-image: url('https://i.supaimg.com/aa8cd0c7-7161-4dcb-bcfb-fbf9cfc57fc8.jpg'); }  
+}  
+
+/* ================================
+   PROFILE IMAGE IN CIRCLE FRAME
+================================ */
+.circle {  
+  position: relative;  
+  width: 100px;  
+  height: 100px;  
+  border-radius: 50%;  &lt;!-- Makes it a circle --&gt;
+  background-color: #ccc;  
+  display: flex;  
+  align-items: center;  
+  justify-content: center;  
+  overflow: hidden;  
+  border: 7px solid blue;  &lt;!-- Blue border --&gt;
+  box-shadow: 0 0 6px 7px rgba(0,0,0,0.9);  
+}  
+
+.img img {  
+  width: 100%;  
+  height: 100%;  
+  top: 50px;  
+  object-fit: cover;  &lt;!-- Makes image fit the circle --&gt;
+  object-position: center 40px;  
+  transform: scale(2.6);  &lt;!-- Zooms image slightly --&gt;
+}  
+
+/* ================================
+   TEXT STYLES
+================================ */
+h2 { font-size: 40px; font-family: times new roman; }  
+h4 {  
+  font-size: 20px;  
+  font-family: times new roman;  
+  background: linear-gradient(to right, blue, red);  
+  -webkit-background-clip: text;  
+  -webkit-text-fill-color: transparent;  &lt;!-- Gradient color text --&gt;
+}  
+h5{ font-size: 20px; }  
+h7{ font-size: 15px; text-align: center; }  
+h3{  
+  font-size: 50px;  
+  background: linear-gradient(to right, blue, red);  
+  -webkit-background-clip: text;  
+  -webkit-text-fill-color: transparent;  
+}  
+
+p { font-family: times new roman; text-align: left; }  
+p4 { font-family: times new roman; text-align: center; color: blue; }  
+p1 { font-family: arial bold; text-align: left; font-size: 20px; margin-bottom: auto; }  
+
+/* ================================
+   BUTTON STYLE
+================================ */
+button {  
+  height: auto;  
+  weight: auto;  
+  background: white;  
+  box-shadow: 4px 4px 12px rgba(0,0,0,0.5);  
+  color: black;  
+  border: 9px;  
+  border-radius: 6px;  
+  margin-left: 150px;  
+  padding: 10px;  
+}  
+
+/* ================================
+   SOCIAL LINKS — ANIMATED SECTION
+================================ */
+.social-links {  
+  margin-top: 50px;  
+  box-shadow: 4px 4px 6px rgba(0,0,0,0.5);  
+  padding: 10px;  
+  animation: bounce 2s infinite;  &lt;!-- Bouncing effect --&gt;
+}  
+
+@keyframes bounce {  
+  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }  
+  40% { transform: translateY(-10px); }  
+  60% { transform: translateY(-5px); }  
+}  
+
+/* ================================
+   SLIDING TEXT ANIMATION
+================================ */
+.slide-text {  
+  position: relative;  
+  overflow: hidden;  
+  height: 100px;    
+}  
+
+.slide-text p1 {  
+  position: relative;  
+  background: linear-gradient(to right, red, white);  
+  -webkit-background-clip: text;  
+  -webkit-text-fill-color: transparent;  
+  opacity: 0;  
+  animation: slideInOut 12s infinite;   &lt;!-- Moves text left-right --&gt;
+  top: 15px;  
+}  
+
+@keyframes slideInOut {  
+  0% { left: 100%; opacity: 0; }  
+  10% { left: 0; opacity: 1; }  
+  90% { left: 0; opacity: 1; }  
+  100% { left: -100%; opacity: 0; }  
+}  
+
+  &lt;/style&gt;  
+&lt;/head&gt;  
+
+&lt;body&gt;  
+  &lt;!-- Circular profile image --&gt;
+  &lt;div class="circle"&gt;  
+     &lt;div class="img"&gt;    
+      &lt;img src="https://i.supaimg.com/fad02ad4-1c17-4060-aca1-eb04531ea2c1.jpg" alt="Gideon Image"&gt;    
+    &lt;/div&gt;    
+  &lt;/div&gt;  
+
+  &lt;!-- Main title and subtitle --&gt;
+  &lt;h3&gt;Gid Fashion &lt;/h3&gt;  
+  &lt;h4&gt;Your One-Stop Holiday &amp; Event Hub!&lt;/h4&gt;  
+
+  &lt;!-- Introduction text --&gt;
+  &lt;p4&gt; Whether you're celebrating Christmas, hosting a ceremony, or planning a memorable event, Gid Fashion has everything you need in one place!&lt;/p4&gt;  
+
+  &lt;!-- First card section --&gt;
+  &lt;div class="card"&gt;  
+    &lt;h2&gt;🖌️ Creative Services&lt;/h2&gt;  
+    &lt;p&gt;🔑- Custom Christmas flyers &amp; event designs&lt;/p&gt;  
+    &lt;p&gt;🔑- Beautiful ceremony invitations ?&lt;/p&gt;  
+    &lt;p&gt;🔑- Eye-catching social media ads ?&lt;/p&gt;  
+    &lt;p&gt;🔑- High-quality event banners ?&lt;/p&gt;  
+    &lt;p&gt;(All tailored to your theme!)&lt;/p&gt;  
+  &lt;/div&gt;  
+
+  &lt;!-- Second animated background section --&gt;
+  &lt;div class="card2"&gt;       
+    &lt;h2&gt;Event Setup &amp; Decoration&lt;/h2&gt;  
+    &lt;a href="https://wa.me/+2349136573852"&gt;&lt;button&gt;For More Info ➤&lt;/button&gt;&lt;/a&gt;  
+  &lt;/div&gt;  
+
+  &lt;!-- Sliding text lines for decoration info --&gt;
+  &lt;div class="slide-text"&gt;&lt;p1&gt;- Elegant event decorations&lt;/p1&gt;&lt;/div&gt;  
+  &lt;div class="slide-text"&gt;&lt;p1&gt;- Stunning lighting setups (bulbs, LEDs, etc.)&lt;/p1&gt;&lt;/div&gt;  
+  &lt;div class="slide-text"&gt;&lt;p1&gt;- Balloon decor, table styling &amp; more&lt;/p1&gt;&lt;/div&gt;  
+  &lt;div class="slide-text"&gt;&lt;p1&gt;- Perfect for birthdays, weddings, Christmas parties, and more!&lt;/p1&gt;&lt;/div&gt;  
+
+  &lt;!-- Third card section --&gt;
+  &lt;div class="card3"&gt;  
+    &lt;h2&gt;Fashion &amp; Style&lt;/h2&gt;  
+    &lt;a href="https://wa.me/+2349136573852"&gt;&lt;button&gt;For More Info ➤&lt;/button&gt;&lt;/a&gt;  
+  &lt;/div&gt;  
+
+  &lt;!-- Sliding fashion offers --&gt;
+  &lt;div class="slide-text"&gt;&lt;p1&gt; - Trendy Christmas clothes &amp; seasonal wear 🎅&lt;/p1&gt;&lt;/div&gt;  
+  &lt;div class="slide-text"&gt;&lt;p1&gt; - Stylish shoes – sneakers, heels, slides 👠👟&lt;/p1&gt;&lt;/div&gt;  
+  &lt;div class="slide-text"&gt;&lt;p1&gt; - Fashionable jewelry – earrings, necklaces, bracelets 💎&lt;/p1&gt;&lt;/div&gt;  
+  &lt;div class="slide-text"&gt;&lt;p1&gt; - Accessories: glasses, wristbands, caps, and more 🕶️🎀🧢&lt;/p1&gt;&lt;/div&gt;  
+
+  &lt;!-- Final contact card --&gt;
+  &lt;div class="card"&gt;  
+    &lt;h5&gt;📦 We Deliver Quality + Style + Vibes!&lt;/h5&gt;  
+    &lt;h5&gt;📍 Available for bookings, orders &amp; custom designs&lt;/h5&gt;  
+    &lt;h5&gt;📞 Contact Gid Fashion today – Let’s make your season unforgettable!&lt;/h5&gt;  
+    &lt;a href="https://wa.me/+2349136573852"&gt;&lt;button&gt;Contact Us ➔&lt;/button&gt;&lt;/a&gt;  
+  &lt;/div&gt;  
+
+  &lt;!-- Social media links with icons --&gt;
+  &lt;div class="social-links"&gt;  
+    &lt;a href="https://t.me/lordtech101" target="_blank"&gt;  
+        &lt;img src="https://cdn.simpleicons.org/telegram/FFFFFF" width="35"&gt;  
+    &lt;/a&gt;  
+    &lt;a href="https://wa.me/+2349136573852" target="_blank"&gt;  
+        &lt;img src="https://cdn.simpleicons.org/whatsApp/FFFFFF" width="35"&gt;  
+    &lt;/a&gt;  
+    &lt;a href="mailto:lordtech101@gmail.com" target="_blank"&gt;  
+        &lt;img src="https://cdn.simpleicons.org/gmail/FFFFFF" width="35"&gt;  
+    &lt;/a&gt;  
+  &lt;/div&gt;  
+
+  &lt;!-- Footer text --&gt;
+  &lt;h7&gt; powered by (&lt;a href="https://wa.me/+2349136573852" target="_blank"&gt;lord tech&lt;/a&gt;)&lt;/h7&gt;  
+
+&lt;/body&gt;  
+&lt;/html&gt;
+  </pre>
+  </div>
+</section>
+
+<!-- ASK A QUESTION -->
+<section>
+  <div class="section-title" id="Question">Ask a Question</div>
+  <form id="questionForm">
+    <input type="text" name="name" placeholder="Your Name" required>
+    <textarea name="message" rows="5" placeholder="Type your question(e.g What is and how to use <div> and </div>)..." required></textarea>
+    <button2 type="submit">Submit</button2>
+  </form>
+  <div class="counter">
+    Views: <span id="viewCount">0</span>
+  </div>
+</section>
+
+<!-- SOCIAL LINKS -->
+<div class="social-links">
+  <a href="https://t.me/lordtech101" target="_blank"><img src="https://cdn.simpleicons.org/telegram/FFFFFF" alt="Telegram"></a>
+  <a href="https://wa.me/+2349136573852" target="_blank"><img src="https://cdn.simpleicons.org/whatsApp/FFFFFF" alt="WhatsApp"></a>
+  <a href="mailto:lordtech101@gmail.com" target="_blank"><img src="https://cdn.simpleicons.org/gmail/FFFFFF" alt="Gmail"></a>
+</div>
+  
+ <footer>
+  © 2025 webcode tutorial. Powered by(<a href="https://wa.me/+2349136573852" target="_blank">lordtech</a>)
+</footer>
+
+<script>
+// VIEW COUNTER
+let views = localStorage.getItem("views") || 0;
+views++;
+localStorage.setItem("views", views);
+document.getElementById("viewCount").innerText = views;
+
+// EMAILJS FORM SUBMISSION
+document.getElementById('questionForm').addEventListener('submit', function(event){
+  event.preventDefault();
+  
+  emailjs.sendForm('service_oxapn59', 'template_vs5ycnf', this)
+  .then(function(){
+    alert('Your question was sent successfully!');
+    document.getElementById('questionForm').reset();
+  }, function(error){
+    alert('Oops! Something went wrong. ' + JSON.stringify(error));
+  });
+});
+  
+  document.querySelector('.copy-btn').addEventListener('click', () => {
+  const codeText = document.getElementById('code-text').innerText;
+  navigator.clipboard.writeText(codeText).then(() => {
+    alert('Text copied to clipboard!');
+  });
+});
+</script>
+
+</body>
+</html>
